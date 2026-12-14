@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formular-Check · Schulanlass</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Schulanlass · Anmeldung</p>
+      <h1>Ein Abend voller Ideen.</h1>
+      <p>Melden Sie sich für unseren Projektabend an. Sie können vor Ort oder online teilnehmen.</p>
+    </header>
+
+    <aside><strong>Übungsformular</strong> · Verwenden Sie erfundene Angaben. Es werden keine Daten gespeichert oder versendet.</aside>
+
+    <form id="anmeldung" novalidate>
+      <h2>Ihre Angaben</h2>
+
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text">
+
+      <label for="email">E-Mail</label>
+      <input id="email" name="email" type="text">
+
+      <label for="anzahl">Anzahl Personen</label>
+      <input id="anzahl" name="anzahl" type="text">
+
+      <h2>Ihre Teilnahme</h2>
+
+      <label for="teilnahme">Teilnahme</label>
+      <input id="teilnahme" name="teilnahme" type="text" placeholder="vor Ort oder online">
+
+      <label for="verpflegung">Essen</label>
+      <input id="verpflegung" name="verpflegung" type="text" placeholder="Standard, vegetarisch oder vegan">
+
+      <label for="bemerkungen">Sonstiges</label>
+      <input id="bemerkungen" name="bemerkungen" type="text">
+
+      <button type="submit">Anmelden</button>
+      <p id="meldung" role="status" aria-live="polite"></p>
+    </form>
+    <footer>Formular-Check · HTML & JavaScript</footer>
+  </main>
+</body>
+</html>

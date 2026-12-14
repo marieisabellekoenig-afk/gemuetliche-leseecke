@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campusportal – Erfassung</title>
+<style>
+body { margin: 0; background: #f1f0ed; color: #282828; font: 16px Arial, sans-serif; }
+header { background: #263740; color: white; padding: 22px 6%; }
+header p { margin: 0; color: #c9d7df; }
+main { max-width: 680px; margin: 32px auto; padding: 0 16px 32px; }
+nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+section { background: white; border: 1px solid #d3d3d3; margin-top: 20px; padding: 20px; }
+h2, h3 { font-size: 17px; }
+.details { color: #666; font-size: 15px; }
+label { display: block; margin-top: 14px; }
+input, select { box-sizing: border-box; width: 100%; max-width: 360px; padding: 8px; font: inherit; }
+.actions { display: flex; gap: 12px; align-items: center; margin-top: 18px; }
+button { padding: 8px 12px; font: inherit; }
+button[type=reset] { background: #17465c; color: white; border: 2px solid #17465c; }
+#status { min-height: 1.2em; margin-bottom: 0; }
+</style>
+</head>
+<body>
+<header><strong>Campusportal</strong><p>Schulischer Projekttag · Übungsdemo mit erfundenen Daten</p></header>
+<main>
+<h1>Projekttag</h1>
+<nav aria-label="Seitennavigation">
+<a href="workshop-anmeldung.html#infos">Übersicht</a><a href="workshop-anmeldung.html#angebot">Programm</a><a href="#formular" aria-current="page">Service</a>
+</nav>
+<section id="formular">
+<p class="details">Bitte verwende fiktive Angaben.</p>
+
+<h2>Erfassung</h2>
+<form id="registration" novalidate>
+<label for="name">Name</label>
+<input id="name" name="name" type="text" required>
+<label for="email">E-Mail</label>
+<input id="email" name="email" type="email" required>
+<label for="offer">Auswahl</label>
+<select id="offer" name="offer" required>
+<option value="">Bitte wählen</option>
+<option value="a">Angebot A</option>
+<option value="b">Angebot B</option>
+</select>
+<div class="actions">
+<button type="reset">Zurücksetzen</button>
+<button type="submit">OK</button>
+</div>
+<p id="status" role="status"></p>
+</form>
+</section>
+</main>
+<script>
+const form = document.querySelector('#registration');
+const status = document.querySelector('#status');
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const name = form.elements.namedItem('name');
+  if (!name.value.trim() || !form.checkValidity()) {
+    status.textContent = 'Eingabe ungültig.';
+    return;
+  }
+  form.reset();
+  status.textContent = 'OK.';
+});
+
+form.addEventListener('reset', () => {
+  status.textContent = '';
+});
+</script>
+</body>
+</html>

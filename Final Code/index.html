@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO: Titel, Meta-Beschreibung & Suchmaschinen-Freigabe -->
+    <title>Die gemütliche Leseecke – Bücher entdecken &amp; Leseliste verwalten</title>
+    <meta name="description" content="Die gemütliche Leseecke: Durchstöbere weltweite Bucharchive, entdecke Klassiker mit Leseproben und stelle deine persönliche Leseliste zusammen.">
+    <meta name="keywords" content="Büchersuche, Leseliste, Klassiker, Open Library, Buchempfehlungen, Leseprobe">
+    <meta name="robots" content="index, follow">
+
+    <!-- Best Practices: Inline-Favicon verhindert 404-Konsolenfehler -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕯️</text></svg>">
+
+    <!-- Open Graph Tags für saubere Link-Vorschauen -->
+    <meta property="og:title" content="Die gemütliche Leseecke – Bücher entdecken &amp; merken">
+    <meta property="og:description" content="Stöbere im weltweiten Buchkatalog, lies Zusammenfassungen und speichere deine Favoriten auf deiner Leseliste.">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Accessibility: Skip-Link für Tastaturnutzer & Screenreader -->
+    <a href="#book-form" class="skip-link">Direkt zur Büchersuche springen</a>
+
+    <!-- Theme-Umschalter -->
+    <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Farbschema wechseln">
+        ☀️ Tageslicht-Modus
+    </button>
+
+    <!-- Accessibility: Durchgehend aktives <main>-Landmark für die gesamte Seite -->
+    <main id="page-main">
+
+        <!-- STARTSEITE -->
+        <section id="welcome-screen" class="welcome-screen">
+            <div class="welcome-card">
+                <span class="candle-icon" aria-hidden="true">🕯️</span>
+                <h1>Die gemütliche Leseecke</h1>
+                <p class="welcome-subtitle">
+                    Mach es dir bei einer Tasse Tee oder Kaffee bequem. Durchstöbere weltweite Archive, 
+                    entdecke zeitlose Klassiker und stelle deine persönliche Leseliste für ruhige Abende zusammen.
+                </p>
+                <button type="button" id="start-btn" class="btn-start">Los geht’s ✨</button>
+            </div>
+        </section>
+
+        <!-- HAUPTANSICHT -->
+        <div id="main-app" class="app-container hidden">
+            <header class="shop-header">
+                <h2 class="main-title">🕯️ Die gemütliche Leseecke</h2>
+                <p>Stöbere im Katalog, entdecke Klassiker und fülle deine persönliche Leseliste.</p>
+            </header>
+            
+            <div class="app-layout">
+                <div class="main-content">
+
+                    <!-- Suchformular -->
+                    <form id="book-form" class="book-form" novalidate>
+                        <fieldset class="form-section">
+                            <legend class="step-badge">Schritt 1: Titel oder Autor suchen</legend>
+                            
+                            <div class="form-grid">
+                                <!-- Buchtitel -->
+                                <div class="form-group position-relative">
+                                    <label for="title-input">Buchtitel</label>
+                                    <small id="title-hint" class="hint">2–50 Zeichen (Buchstaben, Zahlen, - : ! ?)</small>
+                                    <input 
+                                        type="text" 
+                                        id="title-input" 
+                                        placeholder="z. B. Harry Potter" 
+                                        autocomplete="off"
+                                        aria-describedby="title-hint title-error">
+                                    <div id="title-suggestions" class="suggestions-box"></div>
+                                    <span id="title-error" class="error-msg" role="alert" aria-live="polite"></span>
+                                </div>
+
+                                <!-- Autor -->
+                                <div class="form-group position-relative">
+                                    <label for="author-input">Autor</label>
+                                    <small id="author-hint" class="hint">2–40 Zeichen (Buchstaben, Punkt, Bindestrich)</small>
+                                    <input 
+                                        type="text" 
+                                        id="author-input" 
+                                        placeholder="z. B. J.K. Rowling" 
+                                        autocomplete="off"
+                                        aria-describedby="author-hint author-error">
+                                    <div id="author-suggestions" class="suggestions-box"></div>
+                                    <span id="author-error" class="error-msg" role="alert" aria-live="polite"></span>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="form-section">
+                            <legend class="step-badge">Schritt 2: Kategorie eingrenzen &amp; starten</legend>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="category-select">Mögliche Buchkategorien</label>
+                                    <small class="hint">Passt sich automatisch an Titel &amp; Autor an</small>
+                                    <select id="category-select"></select>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="button-group">
+                                        <button type="submit" id="search-btn" class="btn-primary">🔍 Stöbern</button>
+                                        <button type="button" id="reset-btn" class="btn-secondary">Zurücksetzen</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <span id="general-error" class="error-msg" role="alert" aria-live="polite"></span>
+                    </form>
+
+                    <!-- JS-GESTEUERTES ACCORDION -->
+                    <section class="accordion-group" aria-label="Hilfe und Tipps zur Suche">
+                        <div class="accordion-item">
+                            <button type="button" id="accordion-btn" class="accordion-header" aria-expanded="false" aria-controls="accordion-panel">
+                                <span>💡 Tipps für deine Büchersuche anzeigen</span>
+                                <span class="accordion-icon" aria-hidden="true">▾</span>
+                            </button>
+                            <div id="accordion-panel" class="accordion-panel">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li><strong>Einzelne Stichwörter:</strong> Du musst nicht den ganzen Titel kennen – Begriffe wie «Ringe» oder «Sherlock» reichen völlig aus.</li>
+                                        <li><strong>Nur nach Kategorie stöbern:</strong> Lass Titel und Autor einfach leer und wähle direkt ein Genre aus.</li>
+                                        <li><strong>Leseproben &amp; Details:</strong> Klicke auf einer Buchkarte auf «Details &amp; Leseprobe», um Zusammenfassungen und Themen-Tags zu öffnen.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Bereich für die gefundenen Bücher -->
+                    <section aria-label="Gefundene Bücher">
+                        <div id="results" class="book-grid">
+                            <p class="empty-message">Gib oben einen Titel, einen Autor oder eine Kategorie ein, um das Archiv zu durchsuchen.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Rechte Seite: Dauerhafte Leseliste -->
+                <aside class="reading-list-sidebar">
+                    <h2>🔖 Meine Leseliste</h2>
+                    <p class="small-text">Klicke auf <strong>+</strong> zum Merken oder auf <strong>✓</strong> zum Abhaken. Deine Liste bleibt gespeichert.</p>
+                    <ul id="reading-list" class="reading-list"></ul>
+                </aside>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- TOAST-BENACHRICHTIGUNG -->
+    <div id="toast-notification" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- MODAL POP-UP -->
+    <dialog id="book-modal" class="book-modal" aria-labelledby="modal-title">
+        <button type="button" id="close-modal" class="close-btn">Schliessen ✖</button>
+        
+        <div class="modal-header-info">
+            <img id="modal-cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Buchcover" width="95" height="140" class="modal-cover-img">
+            <div>
+                <h2 id="modal-title">Buchtitel</h2>
+                <p id="modal-author" class="modal-meta">Autor</p>
+                <p id="modal-stats" class="modal-meta">Jahr &amp; Seiten</p>
+                <div id="modal-subjects" class="subject-tags"></div>
+            </div>
+        </div>
+
+        <hr class="modal-divider">
+        <p><strong>Zusammenfassung / Leseprobe:</strong></p>
+        <div id="modal-description" class="modal-text">Lade Daten...</div>
+        
+        <div class="modal-footer">
+            <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-external">🌐 Auf Open Library ansehen</a>
+        </div>
+    </dialog>
+</body>
+</html>
