@@ -480,3 +480,4 @@ modal.addEventListener('click', (event) => {
         closeBookModal();
     }
 });
+

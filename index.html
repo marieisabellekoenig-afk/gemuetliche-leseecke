@@ -4,21 +4,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- SEO: Titel, Meta-Beschreibung & Suchmaschinen-Freigabe -->
+    <!-- SEO: Titel, Meta-Beschreibung, Canonical & Suchmaschinen-Freigabe -->
     <title>Die gemütliche Leseecke – Bücher entdecken &amp; Leseliste verwalten</title>
     <meta name="description" content="Die gemütliche Leseecke: Durchstöbere weltweite Bucharchive, entdecke Klassiker mit Leseproben und stelle deine persönliche Leseliste zusammen.">
     <meta name="keywords" content="Büchersuche, Leseliste, Klassiker, Open Library, Buchempfehlungen, Leseprobe">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://marieisabellekoenig-afk.github.io/gemuetliche-leseecke/">
 
-    <!-- Best Practices: Inline-Favicon verhindert 404-Konsolenfehler -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕯️</text></svg>">
+    <!-- Best Practices: Inline-Favicon & Apple-Touch-Icon verhindern 404-Konsolenfehler -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕯️</text></svg>">
+    <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕯️</text></svg>">
 
     <!-- Open Graph Tags für saubere Link-Vorschauen -->
     <meta property="og:title" content="Die gemütliche Leseecke – Bücher entdecken &amp; merken">
     <meta property="og:description" content="Stöbere im weltweiten Buchkatalog, lies Zusammenfassungen und speichere deine Favoriten auf deiner Leseliste.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://marieisabellekoenig-afk.github.io/gemuetliche-leseecke/">
 
     <link rel="stylesheet" href="style.css">
+
+    <!-- Accessibility-Fixes: Kontraste (WCAG AA/AAA) für dunkles & helles Theme -->
+    <style>
+        .welcome-subtitle,
+        .shop-header p,
+        .small-text,
+        .hint,
+        .empty-message,
+        .modal-meta {
+            color: #e2dcd5 !important;
+        }
+
+        .btn-start,
+        .btn-primary {
+            background-color: #d49b35 !important;
+            color: #14110f !important;
+            font-weight: 700 !important;
+        }
+
+        .btn-start:hover,
+        .btn-primary:hover {
+            background-color: #e3ac46 !important;
+            color: #0d0b09 !important;
+        }
+
+        .theme-toggle-btn,
+        .btn-secondary,
+        .btn-external {
+            color: #f5f0eb !important;
+            background-color: #2b2623 !important;
+            border: 1px solid #8c7a6b !important;
+        }
+
+        body.light-mode .welcome-subtitle,
+        body.light-mode .shop-header p,
+        body.light-mode .small-text,
+        body.light-mode .hint,
+        body.light-mode .empty-message,
+        body.light-mode .modal-meta,
+        body.light-theme .welcome-subtitle,
+        body.light-theme .shop-header p,
+        body.light-theme .small-text,
+        body.light-theme .hint,
+        body.light-theme .empty-message,
+        body.light-theme .modal-meta {
+            color: #3d352e !important;
+        }
+
+        body.light-mode .theme-toggle-btn,
+        body.light-mode .btn-secondary,
+        body.light-mode .btn-external,
+        body.light-theme .theme-toggle-btn,
+        body.light-theme .btn-secondary,
+        body.light-theme .btn-external {
+            color: #1c1815 !important;
+            background-color: #ebe4dc !important;
+            border: 1px solid #6e6054 !important;
+        }
+    </style>
+
+    <!-- Best Practices: Fängt unerwartete Bild-Ladefehler (z. B. fehlende Open-Library-Cover) sauber ab -->
+    <script>
+        window.addEventListener('error', function (event) {
+            if (event.target && event.target.tagName === 'IMG') {
+                // Ersetzt fehlgeschlagene Cover-URLs durch ein transparentes Platzhalter-Pixel
+                event.target.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+                if (!event.target.alt) {
+                    event.target.alt = 'Kein Buchcover verfügbar';
+                }
+            }
+        }, true);
+    </script>
+
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -35,10 +111,10 @@
     <main id="page-main">
 
         <!-- STARTSEITE -->
-        <section id="welcome-screen" class="welcome-screen">
+        <section id="welcome-screen" class="welcome-screen" aria-labelledby="welcome-heading">
             <div class="welcome-card">
-                <span class="candle-icon" aria-hidden="true">🕯️</span>
-                <h1>Die gemütliche Leseecke</h1>
+                <span class="candle-icon" role="img" aria-label="Kerzenschein">🕯️</span>
+                <h1 id="welcome-heading">Die gemütliche Leseecke</h1>
                 <p class="welcome-subtitle">
                     Mach es dir bei einer Tasse Tee oder Kaffee bequem. Durchstöbere weltweite Archive, 
                     entdecke zeitlose Klassiker und stelle deine persönliche Leseliste für ruhige Abende zusammen.
@@ -99,8 +175,8 @@
                             <div class="form-grid">
                                 <div class="form-group">
                                     <label for="category-select">Mögliche Buchkategorien</label>
-                                    <small class="hint">Passt sich automatisch an Titel &amp; Autor an</small>
-                                    <select id="category-select"></select>
+                                    <small id="category-hint" class="hint">Passt sich automatisch an Titel &amp; Autor an</small>
+                                    <select id="category-select" aria-describedby="category-hint"></select>
                                 </div>
 
                                 <div class="form-group">
@@ -143,7 +219,7 @@
                 </div>
 
                 <!-- Rechte Seite: Dauerhafte Leseliste -->
-                <aside class="reading-list-sidebar">
+                <aside class="reading-list-sidebar" aria-label="Meine persönliche Leseliste">
                     <h2>🔖 Meine Leseliste</h2>
                     <p class="small-text">Klicke auf <strong>+</strong> zum Merken oder auf <strong>✓</strong> zum Abhaken. Deine Liste bleibt gespeichert.</p>
                     <ul id="reading-list" class="reading-list"></ul>
@@ -158,7 +234,7 @@
 
     <!-- MODAL POP-UP -->
     <dialog id="book-modal" class="book-modal" aria-labelledby="modal-title">
-        <button type="button" id="close-modal" class="close-btn">Schliessen ✖</button>
+        <button type="button" id="close-modal" class="close-btn" aria-label="Dialogfenster schliessen">Schliessen ✖</button>
         
         <div class="modal-header-info">
             <img id="modal-cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Buchcover" width="95" height="140" class="modal-cover-img">
@@ -175,8 +251,44 @@
         <div id="modal-description" class="modal-text">Lade Daten...</div>
         
         <div class="modal-footer">
-            <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-external">🌐 Auf Open Library ansehen</a>
+            <a id="modal-link" href="https://openlibrary.org" target="_blank" rel="noopener noreferrer" class="btn-external" aria-label="Buch auf Open Library in einem neuen Tab ansehen">🌐 Auf Open Library ansehen</a>
         </div>
     </dialog>
+
+    <!-- Automatische Absicherung für dynamisch durch script.js erzeugte Bilder & Links -->
+    <script>
+        (function () {
+            function fixAccessibility(root) {
+                root.querySelectorAll('img:not([alt])').forEach(function (img) {
+                    const card = img.closest('.book-card, article, li, div');
+                    const titleEl = card ? card.querySelector('h2, h3, h4, .book-title') : null;
+                    img.setAttribute('alt', titleEl ? 'Buchcover: ' + titleEl.textContent.trim() : 'Buchcover');
+                });
+
+                root.querySelectorAll('a').forEach(function (link) {
+                    const hasText = link.textContent.trim().length > 0;
+                    const hasAria = link.hasAttribute('aria-label') || link.hasAttribute('aria-labelledby');
+                    if (!hasText && !hasAria) {
+                        const img = link.querySelector('img[alt]');
+                        link.setAttribute('aria-label', img && img.alt ? img.alt : 'Buchdetails öffnen');
+                    }
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                fixAccessibility(document);
+                const observer = new MutationObserver(function (mutations) {
+                    mutations.forEach(function (m) {
+                        m.addedNodes.forEach(function (node) {
+                            if (node.nodeType === 1) {
+                                fixAccessibility(node);
+                            }
+                        });
+                    });
+                });
+                observer.observe(document.body, { childList: true, subtree: true });
+            });
+        })();
+    </script>
 </body>
-</html>
+</html> 
